@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import * as geminiService from '../services/geminiService';
 import * as noteService from '../services/noteService';
 import * as projectService from '../services/projectService';
 
@@ -18,6 +19,8 @@ export default function Notes() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiOutput, setAiOutput] = useState('');
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
 
@@ -119,6 +122,26 @@ export default function Notes() {
       setFeedback('Note deleted.');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to delete note.');
+    }
+  };
+
+  const handleNoteAi = async (mode) => {
+    if (!content.trim()) {
+      setError('Write some note content first to use Gemini AI.');
+      return;
+    }
+    setError('');
+    setAiLoading(true);
+    try {
+      const res =
+        mode === 'explain'
+          ? await geminiService.explainContent({ content, type: 'note' })
+          : await geminiService.improveNote({ title, content });
+      setAiOutput(res.data?.result || '');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Gemini AI request failed.');
+    } finally {
+      setAiLoading(false);
     }
   };
 
@@ -268,15 +291,53 @@ export default function Notes() {
                 <span />
               )}
 
-              <button
-                type="submit"
-                disabled={saving}
-                className="px-5 py-2 rounded-xl gradient-btn disabled:opacity-60 text-sm font-semibold cursor-pointer"
-              >
-                {saving ? 'Saving...' : selectedNote ? 'Save Changes' : 'Create Note'}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={aiLoading}
+                  onClick={() => handleNoteAi('explain')}
+                  className="px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-medium cursor-pointer disabled:opacity-60"
+                >
+                  {aiLoading ? 'Thinking...' : 'AI Explain'}
+                </button>
+                <button
+                  type="button"
+                  disabled={aiLoading}
+                  onClick={() => handleNoteAi('improve')}
+                  className="px-3.5 py-2 rounded-xl border border-fuchsia-200 bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-700 text-sm font-medium cursor-pointer disabled:opacity-60"
+                >
+                  {aiLoading ? 'Thinking...' : 'AI Improve'}
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="px-5 py-2 rounded-xl gradient-btn disabled:opacity-60 text-sm font-semibold cursor-pointer"
+                >
+                  {saving ? 'Saving...' : selectedNote ? 'Save Changes' : 'Create Note'}
+                </button>
+              </div>
             </div>
           </form>
+
+          {aiOutput && (
+            <div className="mt-6 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
+                  Gemini AI Suggestion
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setAiOutput('')}
+                  className="text-xs text-slate-500 hover:text-slate-700 cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+              <div className="text-sm text-slate-800 space-y-2 [&_ul]:list-disc [&_ul]:pl-5 [&_code]:bg-white [&_code]:px-1 [&_code]:rounded">
+                <Markdown remarkPlugins={[remarkGfm]}>{aiOutput}</Markdown>
+              </div>
+            </div>
+          )}
         </section>
       </div>
     </main>

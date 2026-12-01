@@ -54,6 +54,12 @@ export default function Navbar() {
               >
                 Dashboard
               </Link>
+              <Link
+                to="/ai"
+                className="text-indigo-600 hover:text-indigo-500 font-semibold transition"
+              >
+                AI Assistant
+              </Link>
               <span className="text-slate-500 hidden sm:inline font-medium">{user.name}</span>
               <button
                 type="button"

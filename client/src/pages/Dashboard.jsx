@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import { useAuth } from '../context/AuthContext';
 import * as projectService from '../services/projectService';
@@ -64,13 +65,21 @@ export default function Dashboard() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowCreate((prev) => !prev)}
-          className="px-4 py-2.5 rounded-xl gradient-btn text-sm font-semibold cursor-pointer self-start sm:self-auto"
-        >
-          {showCreate ? 'Cancel' : '+ New Project'}
-        </button>
+        <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          <Link
+            to="/ai"
+            className="px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition"
+          >
+            Gemini AI Assistant
+          </Link>
+          <button
+            type="button"
+            onClick={() => setShowCreate((prev) => !prev)}
+            className="px-4 py-2.5 rounded-xl gradient-btn text-sm font-semibold cursor-pointer"
+          >
+            {showCreate ? 'Cancel' : '+ New Project'}
+          </button>
+        </div>
       </div>
 
       {/* Summary Cards */}

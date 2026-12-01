@@ -37,6 +37,7 @@ export default function AiAssistant() {
   const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
+    if (!projectId) return;
     let active = true;
 
     Promise.all([
@@ -139,8 +140,11 @@ export default function AiAssistant() {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div>
-        <Link to={`/projects/${projectId}`} className="text-sm text-indigo-600 hover:text-indigo-500 font-medium">
-          &larr; Back to {project?.name || 'Project'}
+        <Link
+          to={projectId ? `/projects/${projectId}` : '/dashboard'}
+          className="text-sm text-indigo-600 hover:text-indigo-500 font-medium"
+        >
+          &larr; Back to {projectId ? project?.name || 'Project' : 'Dashboard'}
         </Link>
         <h1 className="text-2xl font-bold text-slate-900 mt-1">
           <span className="gradient-text">Gemini AI</span> Assistant
@@ -353,13 +357,15 @@ export default function AiAssistant() {
                 >
                   Copy
                 </button>
-                <button
-                  type="button"
-                  onClick={handleSaveAsNote}
-                  className="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-700 cursor-pointer"
-                >
-                  Save as Note
-                </button>
+                {projectId && (
+                  <button
+                    type="button"
+                    onClick={handleSaveAsNote}
+                    className="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-700 cursor-pointer"
+                  >
+                    Save as Note
+                  </button>
+                )}
               </div>
             )}
           </div>

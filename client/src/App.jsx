@@ -181,6 +181,7 @@ export default function App() {
           <Route path="/public/project/:token" element={<PublicProject />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/ai" element={<AiAssistant />} />
             <Route path="/projects/:id" element={<ProjectDetails />} />
             <Route path="/projects/:id/notes" element={<Notes />} />
             <Route path="/projects/:id/ai" element={<AiAssistant />} />
