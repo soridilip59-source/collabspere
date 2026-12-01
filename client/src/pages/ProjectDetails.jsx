@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import DecoderText from '../components/DecoderText';
 import { useAuth } from '../context/AuthContext';
 import * as projectService from '../services/projectService';
 
@@ -227,9 +226,7 @@ export default function ProjectDetails() {
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center gap-3">
-                <h1 className="text-2xl font-bold text-slate-900">
-                  <DecoderText text={project.name} speed={28} />
-                </h1>
+                <h1 className="text-2xl font-bold text-slate-900">{project.name}</h1>
                 <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                   {isOwner ? 'Owner' : 'Member'}
                 </span>

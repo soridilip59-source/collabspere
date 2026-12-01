@@ -122,7 +122,7 @@ export default function Files() {
         <Link to={`/projects/${projectId}`} className="text-sm text-indigo-600 hover:text-indigo-500 font-medium">
           &larr; Back to {project?.name || 'Project'}
         </Link>
-        <h1 className="text-2xl font-bold text-slate-900 mt-1 decoder-reveal">Project Files</h1>
+        <h1 className="text-2xl font-bold text-slate-900 mt-1">Project Files</h1>
         <p className="text-sm text-slate-500">
           Supported formats: .js, .py, .html, .css, .json, .md, .txt, .png, .jpg, .jpeg (max 5 MB).
         </p>

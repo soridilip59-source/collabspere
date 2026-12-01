@@ -26,9 +26,20 @@ connectDB();
 
 // Middleware
 app.use(helmet());
+
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );
@@ -36,7 +47,15 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Health check route
+// Root & Health check routes
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'CollabSphere API is running',
+    data: { health: '/api/health' },
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,

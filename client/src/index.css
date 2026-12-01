@@ -50,18 +50,6 @@
     0 4px 8px -2px rgba(219, 39, 119, 0.2);
 }
 
-/* Decoder / decorative monospace accent badge & reveal */
-.decoder-badge {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg var(--in-oklab), rgba(238, 242, 255, 0.95), rgba(253, 242, 248, 0.95));
-  border: 1px solid rgba(99, 102, 241, 0.25);
-}
-
-.decoder-reveal {
-  animation: decoderSweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 /* Card entrance + interactive hover lift & layered shadow */
 .card-animated {
   position: relative;
@@ -106,23 +94,9 @@
   }
 }
 
-@keyframes decoderSweep {
-  from {
-    opacity: 0;
-    letter-spacing: 0.08em;
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    letter-spacing: normal;
-    filter: blur(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card-animated,
   .card-static,
-  .decoder-reveal,
   .gradient-btn {
     animation: none;
     transition: none;

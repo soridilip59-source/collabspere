@@ -32,7 +32,7 @@ export default function Login() {
     <main className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-3xl p-8 card-static">
         <div className="h-1.5 w-16 rounded-full bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-teal-500 mb-5" />
-        <h1 className="text-2xl font-bold text-slate-900 mb-1 decoder-reveal">Welcome back</h1>
+        <h1 className="text-2xl font-bold text-slate-900 mb-1">Welcome back</h1>
         <p className="text-sm text-slate-500 mb-6">Sign in to your CollabSphere workspace.</p>
 
         {error && (

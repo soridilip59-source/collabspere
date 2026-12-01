@@ -58,7 +58,7 @@ export default function PublicProject() {
     <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <section className="rounded-2xl p-6 sm:p-8 space-y-3 card-static">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-slate-900 decoder-reveal">{project.name}</h1>
+          <h1 className="text-2xl font-bold text-slate-900">{project.name}</h1>
           <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
             Public Read-Only
           </span>

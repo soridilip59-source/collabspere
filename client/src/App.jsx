@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
-import DecoderText from './components/DecoderText';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollHideSeek from './components/ScrollHideSeek';
@@ -94,8 +93,8 @@ function Home() {
       <section className="min-h-[70vh] flex items-center justify-center">
         <div className="max-w-2xl w-full rounded-3xl p-8 sm:p-10 card-animated">
           <div className="flex items-center justify-between gap-4 mb-6">
-            <span className="decoder-badge text-xs font-mono font-semibold px-3 py-1 rounded-full text-indigo-700">
-              <DecoderText text="AI WORKSPACE v1.0" speed={25} />
+            <span className="bg-indigo-50 border border-indigo-200 text-xs font-mono font-semibold px-3 py-1 rounded-full text-indigo-700">
+              AI WORKSPACE v1.0
             </span>
             <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${badgeColor}`}>
               {status === 'connected' ? 'API Online' : status === 'offline' ? 'API Offline' : 'Checking...'}
@@ -103,10 +102,7 @@ function Home() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-            Build together in{' '}
-            <span className="gradient-text">
-              <DecoderText text="CollabSphere" speed={35} />
-            </span>
+            Build together in <span className="gradient-text">CollabSphere</span>
           </h1>
           <p className="text-slate-600 leading-relaxed mb-6">
             Manage developer projects, collaborate on Markdown documentation, preview code files, and unlock Gemini AI assistance in one bright, unified workspace.
@@ -148,7 +144,7 @@ function Home() {
       <section className="space-y-10 pb-16">
         <ScrollHideSeek className="text-center space-y-2">
           <p className="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-600">
-            <DecoderText text="PLATFORM CAPABILITIES" triggerOnScroll speed={22} />
+            PLATFORM CAPABILITIES
           </p>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Everything your dev team needs
@@ -159,12 +155,10 @@ function Home() {
           {FEATURES.map((item, index) => (
             <ScrollHideSeek key={item.tag} delay={(index % 3) * 80}>
               <div className={`h-full rounded-2xl p-6 card-animated bg-gradient-to-br ${item.tint}`}>
-                <span className="inline-block text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full decoder-badge text-indigo-700 mb-3">
-                  <DecoderText text={item.tag} triggerOnScroll speed={24} />
+                <span className="inline-block text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 mb-3">
+                  {item.tag}
                 </span>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  <DecoderText text={item.title} triggerOnScroll speed={26} />
-                </h3>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
               </div>
             </ScrollHideSeek>

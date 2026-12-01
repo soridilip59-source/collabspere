@@ -62,7 +62,7 @@ export default function Analytics() {
         <Link to={`/projects/${projectId}`} className="text-sm text-indigo-600 hover:text-indigo-500 font-medium">
           &larr; Back to {project?.name || 'Project'}
         </Link>
-        <h1 className="text-2xl font-bold text-slate-900 mt-1 decoder-reveal">Contribution Analytics</h1>
+        <h1 className="text-2xl font-bold text-slate-900 mt-1">Contribution Analytics</h1>
       </div>
 
       {error && (

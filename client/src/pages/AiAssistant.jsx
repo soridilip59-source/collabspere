@@ -142,7 +142,7 @@ export default function AiAssistant() {
         <Link to={`/projects/${projectId}`} className="text-sm text-indigo-600 hover:text-indigo-500 font-medium">
           &larr; Back to {project?.name || 'Project'}
         </Link>
-        <h1 className="text-2xl font-bold text-slate-900 mt-1 decoder-reveal">
+        <h1 className="text-2xl font-bold text-slate-900 mt-1">
           <span className="gradient-text">Gemini AI</span> Assistant
         </h1>
         <p className="text-sm text-slate-500">

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import DecoderText from '../components/DecoderText';
 import ProjectCard from '../components/ProjectCard';
 import { useAuth } from '../context/AuthContext';
 import * as projectService from '../services/projectService';
@@ -58,10 +57,7 @@ export default function Dashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            Welcome,{' '}
-            <span className="gradient-text">
-              <DecoderText text={user?.name || 'Developer'} speed={30} />
-            </span>
+            Welcome, <span className="gradient-text">{user?.name}</span>
           </h1>
           <p className="text-sm text-slate-500">
             Manage your development projects, collaborators, and documentation.

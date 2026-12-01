@@ -32,7 +32,7 @@ export const registerUser = async (req, res, next) => {
       password,
     });
 
-    generateToken(res, user._id);
+    const token = generateToken(res, user._id);
 
     res.status(201).json({
       success: true,
@@ -41,6 +41,7 @@ export const registerUser = async (req, res, next) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        token,
       },
     });
   } catch (error) {
@@ -68,7 +69,7 @@ export const loginUser = async (req, res, next) => {
       throw new Error('Invalid email or password');
     }
 
-    generateToken(res, user._id);
+    const token = generateToken(res, user._id);
 
     res.status(200).json({
       success: true,
@@ -77,6 +78,7 @@ export const loginUser = async (req, res, next) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        token,
       },
     });
   } catch (error) {
